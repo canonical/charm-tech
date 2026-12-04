@@ -95,13 +95,17 @@ uvx ops-tools generate-actions --class '.+Action' --path charms/machine/ --out a
 
 A single entry point is easier to discover (`ops-tools --help` lists everything) and works neatly with `uvx`. It also leaves room for more subcommands later without adding more console scripts.
 
-The flags are short: `--class` takes a class, `--path` is the charm's root directory (the current directory by default), and `--out` is the file to write the YAML to (`charmcraft.yaml` by default). The subcommand already says what's being generated, so the flags don't need to repeat it. `--class` can be given more than once. A class is either a bare name (looked up in `src/charm.py`), a `module:Class` reference for classes elsewhere in the charm, or a regular expression matching class names. The default values are shown above: `Config` for `generate-config` and `.+Action` (any class ending in "Action") for `generate-actions`.
+The flags are short: `--class` takes a class, `--path` is the charm's root directory (the current directory by default), and `--out` is the file to write the YAML to (`charmcraft.yaml` by default). The subcommand already says what's being generated, so the flags don't need to repeat it. `--class` can be given more than once. A class is either a bare name (looked up in `src/charm.py`), a `module:Class` reference for classes elsewhere in the charm, or a regular expression matching class names. The default values are shown above: `Config` for `generate-config` and `.+Action` (any class ending in "Action") for `generate-actions`. Bare names and regular expressions match classes that are defined in `src/charm.py` and also classes that it imports. A regular expression skips any class that another matched class inherits from, so a library base class that a charm imports only to subclass doesn't become an action of its own.
+
+The class can come from anywhere importable, including a charm library. For example, a library could provide an action class that charms subclass or import into `src/charm.py`, or that they name with `module:Class`. An update to the library then flows through to the charm's YAML the next time `ops-tools` is run.
 
 #### Generate or edit
 
 `ops-tools` writes the generated YAML to the file specified by the `--out` flag, which is `charmcraft.yaml` by default. If `-` is passed as the value, then the output is written to `stdout`.
 
 If the output file already exists (and is not `stdout`) then `ops-tools` will search for `config:` or `actions:` at the start of a line, remove that line onwards until the last line before a line that starts with non-whitespace and not `#`, and insert the generated YAML in its place. This is done with simple text replacement in local code, not using a YAML library (PyYAML does not support surgical editing, and we don't want to lose comments and ordering elsewhere in the file, and don't want to adopt a new library such as `ruamel.yaml`).
+
+With `--check`, `ops-tools` doesn't write anything. Instead, it compares the generated YAML with the existing file, prints a diff if they differ, and exits with a non-zero status. This can be used in CI or a pre-commit hook to make sure that the YAML hasn't drifted from the classes.
 
 In the future we hope that running this command can be done in a `charmcraft.yaml` part (or even one day as an option for a Charmcraft plugin). Writing a new file (even losing comments and other layout) works well for that use-case (where the `actions.yaml` or `config.yaml` file that is packed into the charm, and only used by Charmhub and Juju, not humans, would be the destination).
 
