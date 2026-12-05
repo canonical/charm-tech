@@ -236,3 +236,28 @@ scope for this cycle.
 A repo whose CI workflows don't pass `--locked` (or `--frozen`) to
 `uv run` / `uv sync` is **not** a gap in this cycle. A check should
 not flag it.
+
+## Ruff rules — return annotations and blind excepts on, ANN204 off
+
+Resolved 2026-12-03.
+
+Every Charm Tech Python repo enables **ANN201** and **ANN202** (missing
+return annotations on public and private functions), with tests exempt
+the way each repo already exempts tests from other rules
+(`per-file-ignores`). **ANN204** (`-> None` on `__init__` and the other
+special methods) stays **off**, and nobody should add `-> None` to
+`__init__` to satisfy it.
+
+Every repo also enables **BLE001** (blind `except Exception`). A
+deliberate catch-all (a top-level CLI handler, degrading rather than
+crashing, an API boundary) stays, and is suppressed inline on that line
+with the repo's own suppression syntax and a reason.
+
+**PGH003** (a bare `# type: ignore` without a code) is **not** adopted
+as a rule.
+
+A repo that selects ANN201, ANN202 and BLE001, by code, prefix, or name,
+with ANN204 left off, is **not** a gap. A repo missing any of the three,
+or with ANN204 on (for example through a bare `ANN` select with no
+ignore), **is** a gap. The `ruff-rules` check flags both. A repo without
+PGH003 is not a gap, and a check should not flag it.
