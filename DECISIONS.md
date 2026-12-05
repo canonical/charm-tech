@@ -7,6 +7,10 @@ Only accepted decisions are recorded (an accepted decision may be to say no to
 something). Each gets a dated heading you can link to; when a day has more than
 one decision, add a short descriptor suffix like `-govulncheck`.
 
+## 2026-12-03-ruff-return-annotations-and-blind-except
+
+**Every Charm Tech Python repo turns on ruff's `ANN201`, `ANN202` and `BLE001`.** Public and private functions need a return type annotation (tests are exempt), and catching `Exception` needs a line-level suppression that says why. `ANN204` stays off, so `__init__` and other special methods don't need `-> None`. Review kept asking for return annotations, and most of the blind excepts were deliberate, so a suppression with a reason documents the ones that are and catches the ones that aren't. `charmlibs` is left out for now: other teams own most of its libraries, so a rule change there isn't Charm Tech's alone to make.
+
 ## 2026-07-23-ops-pebble-for-charming
 
 **ops.pebble is a Pebble client specifically for charming**. New features or other improvements should have a clear use-case *in charms*. At some point, ops.pebble will probably move to a dedicated Pebble client PyPI package (and development should keep that in mind) but that will only happen once there's a significant need for a package separate from charming.
