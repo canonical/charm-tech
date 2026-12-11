@@ -152,7 +152,7 @@ The decisions:
 - The agreed **ruff rule set** is: `F`, `E`, `W`, `I001`, `N`, `A`, `CPY`, `UP`,
   `YTT`, `S`, `B`, `SIM`, `RUF`, `PERF`, `D`, `FA`, `TC`, `ANN201`/`ANN202`
   (return type annotations, apart from class and static methods), and `BLE001`
-  (blind `except`) — ignoring `TC001`–`TC003` (don't force imports into
+  (blind `except`). It ignores `TC001`–`TC003` (don't force imports into
   type-checking blocks), `S101` (`assert` is fine), and `D105`/`D107` (no
   docstrings required for magic/`__init__` methods). `ANN204` isn't used, so
   `__init__` and other special methods don't need `-> None`. Where ruff flags a
