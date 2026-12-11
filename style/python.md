@@ -156,9 +156,10 @@ The decisions:
   type-checking blocks), `S101` (`assert` is fine), and `D105`/`D107` (no
   docstrings required for magic/`__init__` methods). `ANN204` isn't used, so
   `__init__` and other special methods don't need `-> None`. Where ruff flags a
-  deliberate catch-all, suppress `BLE001` on that line and say why. Tests
-  additionally drop `D`, `ANN201`/`ANN202`, and the hard-coded-secret checks
-  (`S101`/`S105`/`S106`).
+  deliberate catch-all, suppress `BLE001` on that line and say why. In a repo
+  with ruff's preview mode on, use `# ruff: ignore[blind-except] (<reason>)`,
+  and otherwise `# noqa: BLE001  # <reason>`. Tests additionally drop `D`,
+  `ANN201`/`ANN202`, and the hard-coded-secret checks (`S101`/`S105`/`S106`).
   `charmlibs` doesn't use `ANN201`, `ANN202` or `BLE001` (see the
   [2026-12-03 decision](../DECISIONS.md#2026-12-03-ruff-return-annotations-and-blind-except)).
 
