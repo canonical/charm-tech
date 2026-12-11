@@ -9,7 +9,7 @@ one decision, add a short descriptor suffix like `-govulncheck`.
 
 ## 2026-12-03-ruff-return-annotations-and-blind-except
 
-**Every Charm Tech Python repo turns on ruff's `ANN201`, `ANN202` and `BLE001`.** Public and private functions need a return type annotation (tests are exempt), and catching `Exception` needs a line-level suppression that says why. `ANN204` stays off, so `__init__` and other special methods don't need `-> None`. Review kept asking for return annotations, and most of the blind excepts were deliberate, so a suppression with a reason documents the ones that are and catches the ones that aren't. `charmlibs` is left out for now: other teams own most of its libraries, so a rule change there isn't Charm Tech's alone to make.
+**Every Charm Tech Python repo turns on ruff's `ANN201`, `ANN202` and `BLE001`.** Functions and methods need a return type annotation, apart from class and static methods (tests are exempt), and catching `Exception` needs a line-level suppression that says why. `ANN204` stays off, so `__init__` and other special methods don't need `-> None`. Review kept asking for return annotations, and most of the blind excepts were deliberate, so a suppression with a reason documents the ones that are and catches the ones that aren't. `charmlibs` is left out for now: other teams own most of its libraries, so a rule change there isn't Charm Tech's alone to make.
 
 ## 2026-07-23-ops-pebble-for-charming
 
