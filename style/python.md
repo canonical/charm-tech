@@ -155,8 +155,8 @@ The decisions:
   (blind `except`) — ignoring `TC001`–`TC003` (don't force imports into
   type-checking blocks), `S101` (`assert` is fine), and `D105`/`D107` (no
   docstrings required for magic/`__init__` methods). `ANN204` isn't used, so
-  `__init__` and other special methods don't need `-> None`. Where catching
-  `Exception` is deliberate, suppress `BLE001` on that line and say why. Tests
+  `__init__` and other special methods don't need `-> None`. Where ruff flags a
+  deliberate catch-all, suppress `BLE001` on that line and say why. Tests
   additionally drop `D`, `ANN201`/`ANN202`, and the hard-coded-secret checks
   (`S101`/`S105`/`S106`).
 
