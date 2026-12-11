@@ -159,6 +159,8 @@ The decisions:
   deliberate catch-all, suppress `BLE001` on that line and say why. Tests
   additionally drop `D`, `ANN201`/`ANN202`, and the hard-coded-secret checks
   (`S101`/`S105`/`S106`).
+  `charmlibs` doesn't use `ANN201`, `ANN202` or `BLE001` (see the
+  [2026-12-03 decision](../DECISIONS.md#2026-12-03-ruff-return-annotations-and-blind-except)).
 
 The ready-to-copy `pyproject.toml` config itself will be distributed via the
 shared-template mechanism (see canonical/charm-tech#6); this section records
