@@ -42,6 +42,22 @@ on" rather than "etc", and "unit testing" rather than UT.
 However, it's okay to use acronyms that are very well known in our domain, like
 HTTP or JSON or RPC.
 
+Use "with", "through", "using" or "in" rather than `via`.
+
+### Product names
+
+Write product names the way the product does: Juju, Charmcraft, Rockcraft,
+Snapcraft, Pebble, Jubilant, Charmhub, GitHub, PyPI, LXD, Multipass and YAML.
+Write the lowercase form only in code format, where it's a command or a
+package name, for example `juju deploy` or `pip install jubilant`.
+
+### Link text
+
+Make the link text say where the link goes, for example
+`see [how to manage secrets](...)` rather than `see [here](...)`. Link text
+that's only "here", "this", "this page", "link" or "more" doesn't tell a reader
+who scans the page where the link goes.
+
 ## How to write great documentation
 
 - Use short sentences, ideally with one or two clauses.
