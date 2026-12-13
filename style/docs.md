@@ -43,13 +43,16 @@ However, it's okay to use acronyms that are very well known in our domain, like
 HTTP or JSON or RPC.
 
 Use "with", "through", "using" or "in" rather than `via`.
+Use "compared with" or "or" rather than `vs`, "in itself" rather than `per se`,
+"and others" rather than `et al`, and "see" rather than `cf.`.
 
 ### Product names
 
 Write product names the way the product does: Juju, Charmcraft, Rockcraft,
-Snapcraft, Pebble, Jubilant, Charmhub, GitHub, PyPI, LXD, Multipass and YAML.
-Write the lowercase form only in code format, where it's a command or a
-package name, for example `juju deploy` or `pip install jubilant`.
+Snapcraft, Ops, Pebble, Jubilant, Charmhub, GitHub, PyPI, LXD, Multipass and
+YAML. Write the lowercase form only in code format, where it's a command or a
+package name, for example `juju deploy`, `pip install jubilant` or
+`pip install ops`.
 
 ### Link text
 
