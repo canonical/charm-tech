@@ -48,7 +48,7 @@ Use "compared with" or "or" rather than `vs`, "in itself" rather than `per se`,
 
 ### Product names
 
-Write product names the way the product does: Juju, Charmcraft, Rockcraft,
+Write these names the way their projects do: Juju, Charmcraft, Rockcraft,
 Snapcraft, Ops, Pebble, Jubilant, Charmhub, GitHub, PyPI, LXD, Multipass and
 YAML. Write the lowercase form only in code format, where it's a command or a
 package name, for example `juju deploy`, `pip install jubilant` or
