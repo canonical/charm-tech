@@ -33,7 +33,7 @@ When you're dealing with code and APIs, use whatever spelling the code or API
 offers — match it exactly. For example, `pytest.mark.parametrize` and
 `color: #fff` stay as they are.
 
-### Spell out abbreviations
+### Spell out abbreviations and Latin
 
 Abbreviations and acronyms in docstrings should usually be spelled out, for
 example, "for example" rather than `e.g.`, "that is" rather than `i.e.`, "and so
