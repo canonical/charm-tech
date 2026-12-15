@@ -564,8 +564,8 @@ vulnerability](https://docs.github.com/en/code-security/security-advisories/guid
 
 ### Proof of concept
 
-Machine profile - [tromai/test-github-config-machine-profile](https://github.com/tromai/test-github-config-machine-profile)
-Kubernetes profile - [tromai/test-github-config-k8s-profile](https://github.com/tromai/test-github-config-k8s-profile)
+* Machine profile - [tromai/test-github-config-machine-profile](https://github.com/tromai/test-github-config-machine-profile)
+* Kubernetes profile - [tromai/test-github-config-k8s-profile](https://github.com/tromai/test-github-config-k8s-profile)
 
 ## Further Information
 
