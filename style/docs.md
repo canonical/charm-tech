@@ -37,7 +37,7 @@ offers — match it exactly. For example, `pytest.mark.parametrize` and
 
 Abbreviations and acronyms in docstrings should usually be spelled out, for
 example, "for example" rather than `e.g.`, "that is" rather than `i.e.`, "and so
-on" rather than `etc`, and "unit testing" rather than UT.
+on" rather than `etc`, and "unit testing" rather than `UT`.
 
 However, it's okay to use acronyms that are very well known in our domain, like
 HTTP or JSON or RPC.
