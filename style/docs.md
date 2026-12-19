@@ -33,14 +33,33 @@ When you're dealing with code and APIs, use whatever spelling the code or API
 offers — match it exactly. For example, `pytest.mark.parametrize` and
 `color: #fff` stay as they are.
 
-### Spell out abbreviations
+### Spell out abbreviations and Latin
 
 Abbreviations and acronyms in docstrings should usually be spelled out, for
-example, "for example" rather than "e.g.", "that is" rather than "i.e.", "and so
-on" rather than "etc", and "unit testing" rather than UT.
+example, "for example" rather than `e.g.`, "that is" rather than `i.e.`, "and so
+on" rather than `etc`, and "unit testing" rather than `UT`.
 
 However, it's okay to use acronyms that are very well known in our domain, like
 HTTP or JSON or RPC.
+
+Use "with", "through", "using" or "in" rather than `via`.
+Use "compared with" or "or" rather than `vs`, "in itself" rather than `per se`,
+"and others" rather than `et al`, and "see" rather than `cf.`.
+
+### Product names
+
+Write these names the way their projects do: Juju, Charmcraft, Rockcraft,
+Snapcraft, Ops, Pebble, Jubilant, Charmhub, GitHub, PyPI, LXD, Multipass and
+YAML. Write the lowercase form only in code format, where it's a command or a
+package name, for example `juju deploy`, `pip install jubilant` or
+`pip install ops`.
+
+### Link text
+
+Make the link text say where the link goes, for example
+`see [how to manage secrets](...)` rather than `see [here](...)`. Link text
+that's only "here", "this", "this page", "link" or "more" doesn't tell a reader
+who scans the page where the link goes.
 
 ## How to write great documentation
 
